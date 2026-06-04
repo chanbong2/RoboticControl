@@ -1,0 +1,26 @@
+function part3_robotis_square()
+
+part3_dir = fileparts(mfilename('fullpath'));
+repo_dir = fileparts(part3_dir);
+addpath(fullfile(repo_dir,'lib'));
+addpath(fullfile(repo_dir,'Part_2'));
+addpath(part3_dir);
+clc
+close all
+
+robot_name = 'manipulator-h';
+urdf_path = fullfile(repo_dir,'urdf',robot_name,sprintf('%s_urdf.xml',robot_name));
+cache_folder = fullfile(repo_dir,'cache');
+chain = get_chain_from_urdf_with_caching(robot_name,...
+    'urdf_path',urdf_path,'cache_folder',cache_folder);
+
+external_controller = @square_controller_robotis;
+robotdraw_extcontroller(chain,external_controller,...
+    'PLOT_MESH',true,...
+    'PLOT_LINK',true,...
+    'PLOT_ENDEFFECTOR',0,...
+    'PLOT_EETRAJ',1,...
+    'PLOT_JOINT_AXIS',0,...
+    'PLOT_ROTATE_AXIS',0,...
+    'PLOT_JOINT_SPHERE',0);
+end
